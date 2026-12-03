@@ -82,6 +82,21 @@
   .thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   .thumb span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);padding:3px 10px;border-radius:8px;font-size:.8rem;font-weight:600}
 
+  /* CAROUSEL */
+  .carousel{position:relative;max-width:1400px;margin:0 auto}
+  .car-view{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:14px 0 26px;cursor:grab;
+            -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .car-view::-webkit-scrollbar{display:none}
+  .car-view.drag{cursor:grabbing}
+  .car-track{display:flex;gap:22px;width:max-content;padding:0 22px}
+  .car-track .thumb{width:clamp(260px,32vw,400px);flex:none;user-select:none}
+  .car-btn{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:48px;height:48px;border-radius:50%;border:3px solid #000;
+           background:linear-gradient(180deg,#ffe35c,var(--orange));color:#1a0633;font-size:1.8rem;font-weight:800;line-height:1;cursor:pointer;
+           box-shadow:0 4px 0 #000;transition:transform .12s}
+  .car-btn:hover{transform:translateY(-60%) scale(1.08)}
+  .car-btn.prev{left:14px}.car-btn.next{right:14px}
+  @media(max-width:640px){.car-btn{display:none}}
+
   /* PRICING */
   .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:stretch}
   .price{background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:30px 24px;text-align:center;position:relative}
