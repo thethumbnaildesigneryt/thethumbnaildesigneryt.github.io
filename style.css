@@ -47,7 +47,8 @@
   .foot-links a:hover{color:var(--yellow)}
   /* whole price card is clickable */
   .price{transition:transform .2s,border-color .2s}
-  .price:hover{transform:translateY(-6px);border-color:var(--yellow)}
+  .price.reveal.in:hover,.price:hover{transform:translateY(-6px);border-color:rgba(255,210,31,.6)}
+  .price.best:hover{border-color:var(--yellow)}
   .price:has(a.btn){cursor:pointer}
 
   /* HERO */
