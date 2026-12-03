@@ -4,12 +4,23 @@
   menuBtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰';});
   // Whole price card is clickable
   document.querySelectorAll('.price:not(.custom)').forEach(c=>{const l=c.querySelector('a.btn');if(l)c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=l.href;});});
+  // Slider fill + smooth number animation (shared)
+  function fillRange(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');}
+  document.querySelectorAll('input[type=range]').forEach(r=>{fillRange(r);r.addEventListener('input',()=>fillRange(r));});
+  window.tweenNum=function(el,to,suffix){
+    suffix=suffix||'';const from=parseFloat(el.dataset.v||el.textContent)||0;el.dataset.v=to;
+    if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to+suffix;return;}
+    cancelAnimationFrame(el._raf);const t0=performance.now(),d=260;
+    const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)el._raf=requestAnimationFrame(step);};
+    el._raf=requestAnimationFrame(step);
+    el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  };
   // Custom order slider on price cards
   {const T=[[50,2.8],[25,3],[10,3.2],[5,3.6],[3,4],[1,5]], ea=n=>T.find(t=>n>=t[0])[1];
    document.querySelectorAll('.price.custom').forEach(c=>{
      const r=c.querySelector('.qty-range');
      const u=()=>{const n=+r.value,e=ea(n);c.querySelector('.qty-num').innerHTML='<b>'+n+'</b> thumbnail'+(n>1?'s':'');
-       c.querySelector('.qty-total').textContent=Math.round(n*e);c.querySelector('.qty-each').textContent=e.toFixed(2).replace(/\.00$/,'')+'€ each';
+       tweenNum(c.querySelector('.qty-total'),Math.round(n*e));c.querySelector('.qty-each').textContent=e.toFixed(2).replace(/\.00$/,'')+'€ each';
        c.querySelector('.qty-link').href='order.html?pkg=Custom&qty='+n;};
      r.addEventListener('input',u);u();});}
   // Reveal on scroll
@@ -49,7 +60,7 @@ if(document.getElementById("orderForm")){
     const n=r.dataset.qty==='custom'?+qty.value:+r.dataset.qty, base=priceFor(n), fin=firstBox.checked?base-2:base;
     box.hidden=false;
     document.getElementById('totalOld').textContent=firstBox.checked?base+'€':'';
-    document.getElementById('totalNew').textContent=fin+'€';
+    (window.tweenNum?tweenNum(document.getElementById('totalNew'),fin,'€'):document.getElementById('totalNew').textContent=fin+'€');
     document.getElementById('totalEach').textContent=n>1?'('+n+' thumbnails)':'';
     document.getElementById('hQty').value=n;
     document.getElementById('hTotal').value=fin+'€'+(firstBox.checked?' (first order -2€, normal '+base+'€)':'');
@@ -59,7 +70,7 @@ if(document.getElementById("orderForm")){
   // Package chosen on the Prices page (order.html?pkg=...&qty=...)
   const qp=new URLSearchParams(location.search), pkg=qp.get('pkg');
   if(pkg){const r=form.querySelector('input[name="Package"][value="'+CSS.escape(pkg)+'"]');if(r)r.checked=true;}
-  if(qp.get('qty')){const q=Math.min(100,Math.max(1,parseInt(qp.get('qty'))||20));qty.value=q;}
+  if(qp.get('qty')){const q=Math.min(100,Math.max(1,parseInt(qp.get('qty'))||20));qty.value=q;qty.dispatchEvent(new Event('input'));}
   update();
   form.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -70,7 +81,7 @@ if(document.getElementById("orderForm")){
     try{
       const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
       const data=await res.json();
-      if(res.ok&&data.success){if(isFirst)saveUsed(ch);form.reset();lockFirst();update();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
+      if(res.ok&&data.success){if(isFirst)saveUsed(ch);form.reset();lockFirst();qty.dispatchEvent(new Event('input'));update();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
       else{show("❌ Something went wrong. Please try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     }catch(err){show("❌ Couldn't send the order. Check your internet and try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     btn.disabled=false; btn.textContent='Send order';
