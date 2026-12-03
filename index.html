@@ -32,7 +32,7 @@
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a class="cta" href="index.html#order">Order</a></li>
+      <li><a class="cta" href="order.html">Order</a></li>
     </ul>
   </div>
 </nav>
@@ -43,7 +43,7 @@
     <h1>THUMBNAILS THAT<br><span class="y">GET CLICKS</span></h1>
     <p>Eye-catching YouTube thumbnails for any niche: gaming, cartoons, stories, vlogs, tech and more. You make the video, I make people click it.</p>
     <div class="btns">
-      <a class="btn main" href="#order">Order a thumbnail</a>
+      <a class="btn main" href="order.html">Order a thumbnail</a>
       <a class="btn alt" href="#work">See my work</a>
     </div>
     <div class="badges">
@@ -66,42 +66,32 @@
   </div>
 </section>
 
-<section id="order">
+<section id="prices">
   <div class="wrap">
-    <h2>ORDER A <span class="y">THUMBNAIL</span></h2>
-    <p class="sub">Fill in the form and press send. I'll reply within 24 hours.</p>
-    <div class="order">
-      <div class="thanks" id="thanks" role="status"></div>
-      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="41405642-4798-4c95-9ab1-44b329ca6ae9">
-        <input type="hidden" name="subject" value="New thumbnail order!">
-        <input type="hidden" name="from_name" value="Thumbnail Designer website">
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-        <div class="field"><label for="f-name">Name or channel name</label>
-          <input id="f-name" name="Name" required></div>
-        <div class="field"><label for="f-contact">Your email or Discord username <small>(so I can reply)</small></label>
-          <input id="f-contact" name="Contact" required></div>
-        <div class="field"><label for="f-channel">YouTube channel link</label>
-          <input id="f-channel" name="Channel" type="url" placeholder="https://youtube.com/@yourchannel" required></div>
-        <div class="field"><label for="f-video">Video title and topic</label>
-          <textarea id="f-video" name="Video" required></textarea></div>
-        <div class="field"><label for="f-idea">What should the thumbnail show? <small>(text, characters, colors, style)</small></label>
-          <textarea id="f-idea" name="Thumbnail idea" required></textarea></div>
-        <div class="field"><label>Package</label>
-          <div class="pkgs">
-            <label id="firstLbl"><input type="radio" name="Package" value="First order 3€" id="firstRadio" required> <span>First order 3€<small id="firstUsed" style="display:none;font-weight:400;opacity:.8"><br>Already used</small></span></label>
-            <label><input type="radio" name="Package" value="Single 5€"> Single 5€</label>
-            <label><input type="radio" name="Package" value="3-pack 12€"> 3-pack 12€</label>
-            <label><input type="radio" name="Package" value="Bigger package"> Bigger package</label>
-          </div>
-          <p class="note" style="text-align:left;margin-top:8px">First order price is valid once per YouTube channel. First order discount is checked manually.</p></div>
-        <div class="field"><label for="f-links">Links to example images or screenshots <small>(optional, e.g. Google Drive)</small></label>
-          <input id="f-links" name="Example links"></div>
-        <button class="btn main" type="submit" id="sendBtn">Send order</button>
-        <p class="note">No payment now. You'll see a watermarked preview first. Full quality is sent after payment. Bigger packages: 50% upfront.</p>
-      </form>
+    <h2>SIMPLE <span class="y">PRICES</span></h2>
+    <p class="sub">No hidden costs. You see a watermarked preview first.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>First order</h3>
+        <div class="amount">3€</div>
+        <p>1 thumbnail for new clients, so you can try me out. Once per YouTube channel. Checked manually.</p>
+        <a class="btn alt" href="order.html?pkg=First%20order%203%E2%82%AC">Order</a>
+      </div>
+      <div class="price">
+        <h3>Single</h3>
+        <div class="amount">5€</div>
+        <p>1 custom thumbnail made for your video.</p>
+        <a class="btn alt" href="order.html?pkg=Single%205%E2%82%AC">Order</a>
+      </div>
+      <div class="price best">
+        <span class="tag">BEST VALUE</span>
+        <h3>3-pack</h3>
+        <div class="amount">12€</div>
+        <p>3 thumbnails, 4€ each. Great for regular uploads.</p>
+        <a class="btn main" href="order.html?pkg=3-pack%2012%E2%82%AC">Order</a>
+      </div>
     </div>
+    <p class="note" style="margin-top:22px">Click a package to order. Bigger packages? See <a href="prices.html">all prices</a>.</p>
   </div>
 </section>
 

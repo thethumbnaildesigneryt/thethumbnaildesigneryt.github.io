@@ -2,6 +2,8 @@
   // Mobile menu
   const menuBtn=document.querySelector('.menu-btn'), menu=document.querySelector('nav ul');
   menuBtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰';});
+  // Whole price card is clickable
+  document.querySelectorAll('.price').forEach(c=>{const l=c.querySelector('a.btn');if(l)c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=l.href;});});
   // Reveal on scroll
   document.querySelectorAll('.price,.step,.extras li').forEach(el=>el.classList.add('reveal'));
   if('IntersectionObserver' in window){

@@ -45,6 +45,10 @@
   .foot-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
   .foot-links a{color:var(--muted);text-decoration:none}
   .foot-links a:hover{color:var(--yellow)}
+  /* whole price card is clickable */
+  .price{transition:transform .2s,border-color .2s}
+  .price:hover{transform:translateY(-6px);border-color:var(--yellow)}
+  .price:has(a.btn){cursor:pointer}
 
   /* HERO */
   .hero{padding:70px 0 50px;text-align:center}
