@@ -4,6 +4,16 @@
   menuBtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰';});
   // Whole price card is clickable
   document.querySelectorAll('.price:not(.custom)').forEach(c=>{const l=c.querySelector('a.btn');if(l)c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=l.href;});});
+  // Email links: copy the address too (mailto does nothing if no email app is set up)
+  {const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+   document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>{
+     const addr=a.getAttribute('href').slice(7).split('?')[0];
+     const subj=new URLSearchParams(a.getAttribute('href').split('?')[1]||'').get('subject')||'Thumbnail order';
+     const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(addr)+'&su='+encodeURIComponent(subj);
+     const done=ok=>{toast.innerHTML=(ok?'📋 Email copied: ':'📧 ')+'<span class="y">'+addr+'</span><small>Paste it into your email app, or <a href="'+gmail+'" target="_blank" rel="noopener">open Gmail</a>.</small>';
+       toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),7000);};
+     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(addr).then(()=>done(true),()=>done(false));else done(false);
+   }));}
   // Slider fill + smooth number animation (shared)
   function fillRange(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');}
   document.querySelectorAll('input[type=range]').forEach(r=>{fillRange(r);r.addEventListener('input',()=>fillRange(r));});
