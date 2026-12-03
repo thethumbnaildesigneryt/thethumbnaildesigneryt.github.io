@@ -3,7 +3,15 @@
   const menuBtn=document.querySelector('.menu-btn'), menu=document.querySelector('nav ul');
   menuBtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰';});
   // Whole price card is clickable
-  document.querySelectorAll('.price').forEach(c=>{const l=c.querySelector('a.btn');if(l)c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=l.href;});});
+  document.querySelectorAll('.price:not(.custom)').forEach(c=>{const l=c.querySelector('a.btn');if(l)c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=l.href;});});
+  // Custom order slider on price cards
+  {const T=[[50,2.8],[25,3],[10,3.2],[5,3.6],[3,4],[1,5]], ea=n=>T.find(t=>n>=t[0])[1];
+   document.querySelectorAll('.price.custom').forEach(c=>{
+     const r=c.querySelector('.qty-range');
+     const u=()=>{const n=+r.value,e=ea(n);c.querySelector('.qty-num').innerHTML='<b>'+n+'</b> thumbnail'+(n>1?'s':'');
+       c.querySelector('.qty-total').textContent=Math.round(n*e);c.querySelector('.qty-each').textContent=e.toFixed(2).replace(/\.00$/,'')+'€ each';
+       c.querySelector('.qty-link').href='order.html?pkg=Custom&qty='+n;};
+     r.addEventListener('input',u);u();});}
   // Reveal on scroll
   document.querySelectorAll('.price,.step,.extras li').forEach(el=>el.classList.add('reveal'));
   if('IntersectionObserver' in window){
@@ -13,34 +21,60 @@
 if(document.getElementById("orderForm")){
   const form=document.getElementById('orderForm'), msg=document.getElementById('thanks'), btn=document.getElementById('sendBtn');
   function show(text,ok){msg.textContent=text;msg.style.borderColor=ok?'var(--yellow)':'var(--red)';msg.classList.add('show');msg.scrollIntoView({behavior:'smooth',block:'center'});}
+  // Pricing (shared with the Prices page)
+  const TIERS=[[50,2.8],[25,3],[10,3.2],[5,3.6],[3,4],[1,5]];
+  const each=n=>TIERS.find(t=>n>=t[0])[1];
+  const priceFor=n=>Math.round(n*each(n));
+  const money=v=>(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'')+'€';
   // First order check
-  const KEY='td_first_order', firstRadio=document.getElementById('firstRadio');
+  const KEY='td_first_order', firstBox=document.getElementById('firstBox');
   const norm=u=>(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^(www\.|m\.)/,'').split(/[?#]/)[0].replace(/\/+$/,'');
   function getUsed(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
   function saveUsed(ch){try{const l=getUsed();if(!l.includes(ch))l.push(ch);localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
   function lockFirst(){
     if(!getUsed().length)return;
-    firstRadio.disabled=true; firstRadio.checked=false;
+    firstBox.disabled=true; firstBox.checked=false;
     document.getElementById('firstLbl').classList.add('used');
-    document.getElementById('firstUsed').style.display='inline';
+    document.getElementById('firstUsed').hidden=false;
   }
   lockFirst();
+  // Package, custom amount and total
+  const qty=document.getElementById('qty'), qtyOut=document.getElementById('qtyOut'), customBox=document.getElementById('customBox');
+  function update(){
+    const r=form.querySelector('input[name="Package"]:checked');
+    customBox.hidden=!(r&&r.value==='Custom');
+    qtyOut.textContent=qty.value;
+    const box=document.getElementById('total');
+    if(!r){box.hidden=true;return;}
+    const n=r.dataset.qty==='custom'?+qty.value:+r.dataset.qty, base=priceFor(n), fin=firstBox.checked?base-2:base;
+    box.hidden=false;
+    document.getElementById('totalOld').textContent=firstBox.checked?base+'€':'';
+    document.getElementById('totalNew').textContent=fin+'€';
+    document.getElementById('totalEach').textContent=n>1?'('+n+' thumbnails)':'';
+    document.getElementById('hQty').value=n;
+    document.getElementById('hTotal').value=fin+'€'+(firstBox.checked?' (first order -2€, normal '+base+'€)':'');
+    document.getElementById('hFirst').value=firstBox.checked?'YES (-2€)':'NO';
+  }
+  form.addEventListener('change',update); qty.addEventListener('input',update);
+  // Package chosen on the Prices page (order.html?pkg=...&qty=...)
+  const qp=new URLSearchParams(location.search), pkg=qp.get('pkg');
+  if(pkg){const r=form.querySelector('input[name="Package"][value="'+CSS.escape(pkg)+'"]');if(r)r.checked=true;}
+  if(qp.get('qty')){const q=Math.min(100,Math.max(1,parseInt(qp.get('qty'))||20));qty.value=q;}
+  update();
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const isFirst=firstRadio.checked, ch=norm(form.elements['Channel'].value);
-    if(isFirst&&getUsed().length){show("ℹ️ You have already used the first order price. Please choose another package.",false);return;}
+    const isFirst=firstBox.checked, ch=norm(form.elements['Channel'].value);
+    if(isFirst&&getUsed().length){show("ℹ️ You have already used the first order discount.",false);return;}
+    update();
     btn.disabled=true; btn.textContent='Sending...';
     try{
       const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
       const data=await res.json();
-      if(res.ok&&data.success){if(isFirst)saveUsed(ch);form.reset();lockFirst();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
+      if(res.ok&&data.success){if(isFirst)saveUsed(ch);form.reset();lockFirst();update();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
       else{show("❌ Something went wrong. Please try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     }catch(err){show("❌ Couldn't send the order. Check your internet and try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     btn.disabled=false; btn.textContent='Send order';
   });
-  // Package chosen on the Prices page (index.html?pkg=...#order)
-  const pkg=new URLSearchParams(location.search).get('pkg');
-  if(pkg){const r=form.querySelector('input[name="Package"][value="'+CSS.escape(pkg)+'"]');if(r&&!r.disabled)r.checked=true;}
 }
 if(document.getElementById("lb")){
   const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
