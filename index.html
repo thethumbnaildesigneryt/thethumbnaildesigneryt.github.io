@@ -6,6 +6,15 @@
 <title>Thumbnail Designer – YouTube thumbnails for any niche</title>
 <meta name="description" content="Eye-catching YouTube thumbnails for gaming, cartoons, stories and any other niche. From 5€, ready within 24 hours.">
 <link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thethumbnaildesigneryt.github.io/">
+<meta property="og:title" content="Thumbnail Designer – Thumbnails that get clicks">
+<meta property="og:description" content="Eye-catching YouTube thumbnails for any niche. From 3€, usually ready within 24 hours.">
+<meta property="og:image" content="https://thethumbnaildesigneryt.github.io/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6a1b9a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
@@ -116,6 +125,35 @@
   .thanks.show{display:block}
   .pkgs label.used{opacity:.45;cursor:not-allowed}
 
+  /* PRICE BUTTONS */
+  .price{display:flex;flex-direction:column}
+  .price p{flex:1}
+  .price .btn{margin-top:18px;padding:10px 20px;font-size:.95rem;cursor:pointer;font-family:inherit}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:0 20px;transition:border-color .2s}
+  .faq details[open]{border-color:var(--yellow)}
+  .faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--yellow);font-size:1.4rem;line-height:1;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);padding:0 0 16px}
+
+  /* REVEAL ANIMATION */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero img.logo{animation:none}}
+
+  /* MOBILE */
+  @media(max-width:640px){
+    .hero{padding:44px 0 36px}
+    .hero img.logo{width:150px;height:150px}
+    section{padding:44px 0}
+    .grid{grid-template-columns:1fr}
+    footer{padding-bottom:100px}
+  }
+
   /* LIGHTBOX */
   #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
   #lb.open{display:flex}
@@ -131,6 +169,7 @@
       <li><a href="#work">Work</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#order">Order</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -149,7 +188,7 @@
     <div class="badges">
       <span class="badge">⚡ Ready within 24 hours</span>
       <span class="badge">🎨 Any niche</span>
-      <span class="badge">🔁 1 free revision</span>
+      <span class="badge">🔁 Revisions included</span>
     </div>
   </div>
 </header>
@@ -157,8 +196,12 @@
 <section id="work">
   <div class="wrap">
     <h2>MY <span class="y">WORK</span></h2>
-    <p class="sub">Portfolio coming soon. Message me to see examples!</p>
-    <div class="grid"></div>
+    <p class="sub">A few thumbnails I've made. Click one to see it bigger.</p>
+    <div class="grid">
+      <div class="thumb reveal"><img src="images/work-finals.jpg" alt="THE FINALS gaming thumbnail: BROKEN?! one tap from behind" loading="lazy"><span>Gaming · THE FINALS</span></div>
+      <div class="thumb reveal"><img src="images/work-roblox.jpg" alt="Roblox gaming thumbnail: car crash" loading="lazy"><span>Gaming · Roblox</span></div>
+      <div class="thumb reveal"><img src="images/work-food.jpg" alt="Cartoon style cooking thumbnail" loading="lazy"><span>Cartoon · Cooking</span></div>
+    </div>
   </div>
 </section>
 
@@ -171,22 +214,25 @@
         <h3>First order</h3>
         <div class="amount">3€</div>
         <p>1 thumbnail for new clients, so you can try me out. Once per YouTube channel. Checked manually.</p>
+        <button class="btn alt" type="button" data-pkg="First order 3€">Order</button>
       </div>
       <div class="price">
         <h3>Single</h3>
         <div class="amount">5€</div>
         <p>1 custom thumbnail made for your video.</p>
+        <button class="btn alt" type="button" data-pkg="Single 5€">Order</button>
       </div>
       <div class="price best">
         <span class="tag">BEST VALUE</span>
         <h3>3-pack</h3>
         <div class="amount">12€</div>
         <p>3 thumbnails, 4€ each. Great for regular uploads.</p>
+        <button class="btn main" type="button" data-pkg="3-pack 12€">Order</button>
       </div>
     </div>
     <ul class="extras">
       <li>📦 <b>Bigger packages</b> (5, 10 or more thumbnails): price negotiable, 50% upfront</li>
-      <li>🔁 <b>1 free revision</b> included with every thumbnail</li>
+      <li>🔁 <b>Revisions included</b> so you end up with a thumbnail you like</li>
       <li>⚡ <b>Fast:</b> usually ready within 24 hours</li>
     </ul>
   </div>
@@ -198,8 +244,23 @@
     <p class="sub">Three easy steps.</p>
     <div class="steps">
       <div class="step"><h3>Send your idea</h3><p>Message me the video title, a short description and any screenshots or style you like.</p></div>
-      <div class="step"><h3>Get a preview</h3><p>I'll send you a watermarked preview, usually within 24 hours. Want changes? One revision is free.</p></div>
+      <div class="step"><h3>Get a preview</h3><p>I'll send you a watermarked preview, usually within 24 hours. Want changes? Just tell me what to fix.</p></div>
       <div class="step"><h3>Pay &amp; download</h3><p>Once you're happy, pay and you get the full-quality thumbnail without the watermark, ready to upload.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>QUESTIONS &amp; <span class="y">ANSWERS</span></h2>
+    <p class="sub">Quick answers to the most common questions.</p>
+    <div class="faq">
+      <details class="reveal"><summary>How fast will I get my thumbnail?</summary><p>Usually within 24 hours. You get a watermarked preview first, so you can see it before anything else.</p></details>
+      <details class="reveal"><summary>What if I want changes?</summary><p>Just tell me what to change. Revisions are included, and I'll adjust the thumbnail until it fits your video.</p></details>
+      <details class="reveal"><summary>What if I don't like it?</summary><p>You see the preview before paying for single thumbnails. If it's not what you wanted, tell me and I'll rework it. If it still isn't right, you don't pay.</p></details>
+      <details class="reveal"><summary>What do I need to send?</summary><p>Your video title and topic, your channel link and what you'd like the thumbnail to show. Screenshots from the video or examples of thumbnails you like help a lot.</p></details>
+      <details class="reveal"><summary>What niches do you do?</summary><p>Any niche: gaming, cartoons, stories, vlogs, tech, cooking and more. If you're not sure, just ask in the chat.</p></details>
+      <details class="reveal"><summary>Who owns the thumbnail?</summary><p>Once it's paid, it's yours to use on your channel. I may show it in my portfolio unless you ask me not to.</p></details>
     </div>
   </div>
 </section>
@@ -290,6 +351,19 @@
     }catch(err){show("❌ Couldn't send the order. Check your internet and try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     btn.disabled=false; btn.textContent='Send order';
   });
+  // Price card buttons: pick the package and jump to the form
+  document.querySelectorAll('[data-pkg]').forEach(b=>b.addEventListener('click',()=>{
+    const r=form.querySelector('input[name="Package"][value="'+b.dataset.pkg+'"]');
+    if(r&&!r.disabled)r.checked=true;
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}),600);
+  }));
+  // Reveal on scroll
+  document.querySelectorAll('.price,.step,.extras li').forEach(el=>el.classList.add('reveal'));
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
   const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
   document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{
     const i=t.querySelector('img'); lbImg.src=i.src; lbImg.alt=i.alt; lb.classList.add('open');
