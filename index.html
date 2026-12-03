@@ -228,7 +228,7 @@
           <textarea id="f-idea" name="Thumbnail idea" required></textarea></div>
         <div class="field"><label>Package</label>
           <div class="pkgs">
-            <label id="firstLbl"><input type="radio" name="Package" value="First order 3€" id="firstRadio" required> <span>First order 3€<small id="firstUsed" style="display:none;font-weight:400;opacity:.8"><br>Already used on this device</small></span></label>
+            <label id="firstLbl"><input type="radio" name="Package" value="First order 3€" id="firstRadio" required> <span>First order 3€<small id="firstUsed" style="display:none;font-weight:400;opacity:.8"><br>Already used</small></span></label>
             <label><input type="radio" name="Package" value="Single 5€"> Single 5€</label>
             <label><input type="radio" name="Package" value="3-pack 12€"> 3-pack 12€</label>
             <label><input type="radio" name="Package" value="Bigger package"> Bigger package</label>
@@ -280,7 +280,7 @@
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const isFirst=firstRadio.checked, ch=norm(form.elements['Channel'].value);
-    if(isFirst&&getUsed().length){show("ℹ️ The first order price was already used on this device. Please choose another package.",false);return;}
+    if(isFirst&&getUsed().length){show("ℹ️ You have already used the first order price. Please choose another package.",false);return;}
     btn.disabled=true; btn.textContent='Sending...';
     try{
       const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
