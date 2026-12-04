@@ -70,18 +70,7 @@ if(document.getElementById("orderForm")){
   const each=n=>TIERS.find(t=>n>=t[0])[1];
   const priceFor=n=>Math.round(n*each(n));
   const money=v=>(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'')+'€';
-  // First order check
-  const KEY='td_first_order', firstBox=document.getElementById('firstBox');
-  const norm=u=>(u||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^(www\.|m\.)/,'').split(/[?#]/)[0].replace(/\/+$/,'');
-  function getUsed(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
-  function saveUsed(ch){try{const l=getUsed();if(!l.includes(ch))l.push(ch);localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
-  function lockFirst(){
-    if(!getUsed().length)return;
-    firstBox.disabled=true; firstBox.checked=false;
-    document.getElementById('firstLbl').classList.add('used');
-    document.getElementById('firstUsed').hidden=false;
-  }
-  lockFirst();
+  const firstBox=document.getElementById('firstBox');
   // Package, custom amount and total
   const qty=document.getElementById('qty'), qtyOut=document.getElementById('qtyOut'), customBox=document.getElementById('customBox');
   function update(){
@@ -107,14 +96,12 @@ if(document.getElementById("orderForm")){
   update();
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const isFirst=firstBox.checked, ch=norm(form.elements['Channel'].value);
-    if(isFirst&&getUsed().length){show("ℹ️ You have already used the first order discount.",false);return;}
     update();
     btn.disabled=true; btn.textContent='Sending...';
     try{
       const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
       const data=await res.json();
-      if(res.ok&&data.success){if(isFirst)saveUsed(ch);form.reset();lockFirst();qty.dispatchEvent(new Event('input'));update();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
+      if(res.ok&&data.success){form.reset();qty.dispatchEvent(new Event('input'));update();show("✅ Thanks! Your order was sent. I'll get back to you within 24 hours.",true);}
       else{show("❌ Something went wrong. Please try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     }catch(err){show("❌ Couldn't send the order. Check your internet and try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
     btn.disabled=false; btn.textContent='Send order';
