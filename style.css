@@ -200,6 +200,17 @@
   .art-teaser p{color:var(--muted)}
   .art-teaser .btn{white-space:nowrap}
   @media(max-width:700px){.art-teaser{flex-direction:column;text-align:center}.art-teaser h2{text-align:center}}
+  .art-example{max-width:900px;margin:40px auto 0;background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:22px}
+  .art-example h3{font-weight:800;margin-bottom:14px;text-align:center}
+  .art-example h3 small{color:var(--muted);font-weight:400;font-size:.85rem}
+  .ae-banner{width:100%;display:block;border-radius:12px}
+  .ae-head{display:flex;align-items:center;gap:16px;margin:16px 4px}
+  .ae-pfp{width:84px;height:84px;border-radius:50%;flex-shrink:0}
+  .ae-head b{font-size:1.4rem;display:block}
+  .ae-head small{color:var(--muted)}
+  .ae-thumb{position:relative;max-width:360px}
+  .ae-thumb img{width:100%;display:block;border-radius:12px}
+  .ae-thumb span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:8px;font-size:.85rem;font-weight:600}
   .art-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
   .art-pick label{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;margin:0}
   .art-pick label:has(input:checked){border-color:var(--yellow);background:rgba(255,210,31,.12)}
