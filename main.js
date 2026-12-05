@@ -138,21 +138,3 @@ if(document.getElementById("lb")){
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 }
-if(document.getElementById("webForm")){
-  const form=document.getElementById('webForm'), msg=document.getElementById('thanks'), btn=document.getElementById('sendBtn');
-  function show(text,ok){msg.textContent=text;msg.style.borderColor=ok?'var(--yellow)':'var(--red)';msg.classList.add('show');msg.scrollIntoView({behavior:'smooth',block:'center'});}
-  // Website type chosen from a price card (websites.html?type=...#request)
-  const t=new URLSearchParams(location.search).get('type');
-  if(t){const r=form.querySelector('input[name="Website type"][value="'+CSS.escape(t)+'"]');if(r)r.checked=true;}
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    btn.disabled=true; btn.textContent='Sending...';
-    try{
-      const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
-      const data=await res.json();
-      if(res.ok&&data.success){form.reset();show("✅ Thanks! Your request was sent. I'll get back to you within 24 hours.",true);}
-      else{show("❌ Something went wrong. Please try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
-    }catch(err){show("❌ Couldn't send the request. Check your internet and try again, or email me at thethumbnaildesigneryt@gmail.com",false);}
-    btn.disabled=false; btn.textContent='Send request';
-  });
-}
