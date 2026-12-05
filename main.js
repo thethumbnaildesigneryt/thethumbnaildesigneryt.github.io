@@ -85,7 +85,7 @@ if(document.getElementById("orderForm")){
     form.querySelectorAll('input.art').forEach(c=>{
       const incl=starter&&(c.dataset.key==='pfp'||c.dataset.key==='banner');
       c.disabled=incl;if(incl)c.checked=false;c.closest('label').classList.toggle('incl',incl);
-      if(c.checked){const q=c.dataset.key==='shorts'?Math.min(50,Math.max(1,parseInt(shortsQty.value)||1)):1;art+=q*+c.dataset.price;picked.push((q>1?q+'x ':'')+c.dataset.name);}
+      if(c.checked){const q=c.dataset.key==='shorts'?Math.min(100,Math.max(1,parseInt(shortsQty.value)||1)):1;art+=q*+c.dataset.price;picked.push((q>1?q+'x ':'')+c.dataset.name);}
     });
     document.getElementById('hArt').value=picked.length?picked.join(', '):'none';
     if(!r&&!picked.length){box.hidden=true;return;}
@@ -101,7 +101,8 @@ if(document.getElementById("orderForm")){
     document.getElementById('hFirst').value=firstBox.checked?'YES (-2€)':'NO';
   }
   const shortsQty=document.getElementById('shortsQty');
-  shortsQty.addEventListener('input',()=>{shortsQty.closest('label').querySelector('input.art').checked=true;update();});
+  shortsQty.addEventListener('input',()=>{if(+shortsQty.value>100)shortsQty.value=100;shortsQty.closest('label').querySelector('input.art').checked=true;update();});
+  shortsQty.addEventListener('change',()=>{const v=parseInt(shortsQty.value);shortsQty.value=isNaN(v)||v<1?1:Math.min(100,v);update();});
   form.addEventListener('change',update); qty.addEventListener('input',update);
   // Package chosen on the Prices page (order.html?pkg=...&qty=...)
   const qp=new URLSearchParams(location.search), pkg=qp.get('pkg');
