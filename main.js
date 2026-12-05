@@ -71,6 +71,9 @@ if(document.getElementById("orderForm")){
   const priceFor=n=>Math.round(n*each(n));
   const money=v=>(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'')+'€';
   const firstBox=document.getElementById('firstBox');
+  // Shorts covers: cheaper in bulk
+  const shortsEach=q=>q>=50?2:q>=25?2.2:q>=10?2.5:3;
+  const shortsPrice=q=>Math.round(q*shortsEach(q));
   // Package, custom amount and total
   const qty=document.getElementById('qty'), qtyOut=document.getElementById('qtyOut'), customBox=document.getElementById('customBox');
   function update(){
@@ -85,10 +88,10 @@ if(document.getElementById("orderForm")){
     form.querySelectorAll('input.art').forEach(c=>{
       const incl=starter&&(c.dataset.key==='pfp'||c.dataset.key==='banner');
       c.disabled=incl;if(incl)c.checked=false;c.closest('label').classList.toggle('incl',incl);
-      if(c.checked){const q=c.dataset.key==='shorts'?Math.min(100,Math.max(1,parseInt(shortsQty.value)||1)):1;art+=q*+c.dataset.price;picked.push((q>1?q+'x ':'')+c.dataset.name+(c.dataset.key==='shorts'?' (3€ each = '+q*3+'€)':''));}
+      if(c.checked){const q=c.dataset.key==='shorts'?Math.min(100,Math.max(1,parseInt(shortsQty.value)||1)):1;art+=c.dataset.key==='shorts'?shortsPrice(q):q*+c.dataset.price;picked.push((q>1?q+'x ':'')+c.dataset.name+(c.dataset.key==='shorts'?' ('+money(shortsEach(q))+' each = '+shortsPrice(q)+'€)':''));}
     });
     {const sc=form.querySelector('input.art[data-key=shorts]'),se=document.getElementById('shortsEach'),q=Math.min(100,Math.max(1,parseInt(shortsQty.value)||1));
-     se.hidden=!sc.checked;se.innerHTML='📱 '+q+' Shorts cover'+(q>1?'s':'')+' × <b>3€ each</b> = <b>'+(q*3)+'€</b>';}
+     se.hidden=!sc.checked;se.innerHTML='📱 '+q+' Shorts cover'+(q>1?'s':'')+' × <b>'+money(shortsEach(q))+' each</b> = <b>'+shortsPrice(q)+'€</b>'+(q<50?' <small>· '+(q<10?'10+ → 2.50€':q<25?'25+ → 2.20€':'50+ → 2€')+' each</small>':'');}
     document.getElementById('hArt').value=picked.length?picked.join(', '):'none';
     if(!r&&!picked.length){box.hidden=true;return;}
     const n=!r?0:starter?3:r.dataset.qty==='custom'?+qty.value:+r.dataset.qty;
