@@ -138,3 +138,9 @@ if(document.getElementById("lb")){
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 }
+
+// Websites dropdown
+{const sb=document.querySelector('.sites-btn'),sl=document.querySelector('.sites');
+ if(sb){sb.addEventListener('click',e=>{e.stopPropagation();const o=sl.classList.toggle('show');sb.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',e=>{if(!sl.contains(e.target)){sl.classList.remove('show');sb.setAttribute('aria-expanded',false);}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){sl.classList.remove('show');sb.setAttribute('aria-expanded',false);}});}}
