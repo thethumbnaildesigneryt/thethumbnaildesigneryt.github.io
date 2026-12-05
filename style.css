@@ -190,6 +190,23 @@
   .slider-row .qty-num{white-space:nowrap;color:var(--muted)}
   .slider-row .qty-num b{color:var(--text);font-size:1.2rem}
 
+  /* CHANNEL ART */
+  .prices.art .ico{font-size:2rem;line-height:1;margin-bottom:6px}
+  .price.starter{grid-column:1/-1;max-width:560px;width:100%;justify-self:center}
+  .price .amount s{font-family:'Poppins',sans-serif;font-size:1.2rem;color:var(--muted);text-shadow:none;margin-left:6px;vertical-align:middle}
+  #channel-art{padding-top:10px}
+  .art-teaser{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(135deg,rgba(255,210,31,.14),rgba(224,54,154,.18));border:2px solid rgba(255,210,31,.5);border-radius:20px;padding:26px 30px}
+  .art-teaser h2{text-align:left;font-size:2rem;margin-bottom:6px}
+  .art-teaser p{color:var(--muted)}
+  .art-teaser .btn{white-space:nowrap}
+  @media(max-width:700px){.art-teaser{flex-direction:column;text-align:center}.art-teaser h2{text-align:center}}
+  .art-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .art-pick label{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;cursor:pointer;font-weight:600;margin:0}
+  .art-pick label:has(input:checked){border-color:var(--yellow);background:rgba(255,210,31,.12)}
+  .art-pick label.incl{opacity:.5;cursor:not-allowed}
+  .art-pick input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:var(--yellow)}
+  .art-pick input[type=number]{width:64px;padding:6px 8px;margin-left:auto}
+
   /* PRICE BUTTONS */
   .price{display:flex;flex-direction:column}
   .price p{flex:1}

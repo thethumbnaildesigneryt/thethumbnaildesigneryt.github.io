@@ -42,7 +42,7 @@
 <section id="order">
   <div class="wrap">
     <h2>ORDER A <span class="y">THUMBNAIL</span></h2>
-    <p class="sub">Fill in the form and press send. I'll reply within 24 hours.</p>
+    <p class="sub">Thumbnails, banners, profile pictures and more. Fill in the form and press send. I'll reply within 24 hours.</p>
     <div class="order">
       <div class="thanks" id="thanks" role="status"></div>
       <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
@@ -59,22 +59,33 @@
           <input id="f-country" name="Country" placeholder="e.g. Germany" required></div>
         <div class="field"><label for="f-channel">YouTube channel link</label>
           <input id="f-channel" name="Channel" type="url" placeholder="https://youtube.com/@yourchannel" required></div>
-        <div class="field"><label for="f-video">Video title and topic</label>
+        <div class="field"><label for="f-video">Video title and topic <small>(for channel art: what your channel is about)</small></label>
           <textarea id="f-video" name="Video" required></textarea></div>
-        <div class="field"><label for="f-idea">What should the thumbnail show? <small>(text, characters, colors, style)</small></label>
+        <div class="field"><label for="f-idea">What should it look like? <small>(text, characters, colors, style)</small></label>
           <textarea id="f-idea" name="Thumbnail idea" required></textarea></div>
-        <div class="field"><label>Package</label>
+        <div class="field"><label>Thumbnails</label>
           <div class="pkgs">
             <label><input type="radio" name="Package" value="Single" data-qty="1" required> 1 thumbnail 5€</label>
             <label><input type="radio" name="Package" value="3-pack" data-qty="3"> 3-pack 12€</label>
             <label><input type="radio" name="Package" value="5-pack" data-qty="5"> 5-pack 18€</label>
             <label><input type="radio" name="Package" value="10-pack" data-qty="10"> 10-pack 32€</label>
             <label><input type="radio" name="Package" value="Custom" data-qty="custom"> Custom (1–100)</label>
+            <label><input type="radio" name="Package" value="Starter" data-qty="starter"> 🚀 Starter Pack 20€</label>
+            <label><input type="radio" name="Package" value="None" data-qty="0"> No thumbnails</label>
           </div>
+          <p class="note" id="starterNote" style="text-align:left;margin-top:6px" hidden>🚀 Starter Pack = 3 thumbnails + profile picture + channel banner in a matching style.</p>
           <div class="custom-box" id="customBox" hidden>
             <label for="qty">How many thumbnails? <b id="qtyOut">20</b></label>
             <input type="range" id="qty" min="1" max="100" value="20">
           </div>
+          <label style="margin-top:18px">Channel art <small>(optional, add as many as you like)</small></label>
+          <div class="art-pick">
+            <label><input type="checkbox" class="art" data-key="pfp" data-name="Profile picture" data-price="5"> 👤 Profile picture 5€</label>
+            <label><input type="checkbox" class="art" data-key="banner" data-name="Channel banner" data-price="8"> 🖼️ Channel banner 8€</label>
+            <label><input type="checkbox" class="art" data-key="logo" data-name="Logo" data-price="10"> ✨ Logo 10€</label>
+            <label><input type="checkbox" class="art" data-key="shorts" data-name="Shorts cover" data-price="3"> 📱 Shorts covers 3€ <input type="number" id="shortsQty" min="1" max="50" value="1" aria-label="How many Shorts covers"></label>
+          </div>
+          <input type="hidden" name="Channel art" id="hArt" value="none">
           <label class="check" id="firstLbl"><input type="checkbox" id="firstBox"> <span>This is my first order <b class="y">(−2€)</b></span></label>
           <p class="note" style="text-align:left;margin-top:6px">Once per channel. I check this manually before your order is confirmed.</p>
           <div class="total" id="total" hidden>Total: <s id="totalOld"></s> <b id="totalNew"></b> <small id="totalEach"></small></div>

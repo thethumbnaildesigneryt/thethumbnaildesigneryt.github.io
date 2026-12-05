@@ -78,25 +78,42 @@ if(document.getElementById("orderForm")){
     customBox.hidden=!(r&&r.value==='Custom');
     qtyOut.textContent=qty.value;
     const box=document.getElementById('total');
-    if(!r){box.hidden=true;return;}
-    const n=r.dataset.qty==='custom'?+qty.value:+r.dataset.qty, base=priceFor(n), fin=firstBox.checked?base-2:base;
+    const starter=!!(r&&r.dataset.qty==='starter');
+    document.getElementById('starterNote').hidden=!starter;
+    // Channel art (profile picture + banner are already in the Starter Pack)
+    const picked=[];let art=0;
+    form.querySelectorAll('input.art').forEach(c=>{
+      const incl=starter&&(c.dataset.key==='pfp'||c.dataset.key==='banner');
+      c.disabled=incl;if(incl)c.checked=false;c.closest('label').classList.toggle('incl',incl);
+      if(c.checked){const q=c.dataset.key==='shorts'?Math.min(50,Math.max(1,parseInt(shortsQty.value)||1)):1;art+=q*+c.dataset.price;picked.push((q>1?q+'x ':'')+c.dataset.name);}
+    });
+    document.getElementById('hArt').value=picked.length?picked.join(', '):'none';
+    if(!r&&!picked.length){box.hidden=true;return;}
+    const n=!r?0:starter?3:r.dataset.qty==='custom'?+qty.value:+r.dataset.qty;
+    const thumbs=starter?20:(n?priceFor(n):0), base=thumbs+art, fin=firstBox.checked&&base>2?base-2:base;
     box.hidden=false;
-    document.getElementById('totalOld').textContent=firstBox.checked?base+'€':'';
+    document.getElementById('totalOld').textContent=fin<base?base+'€':'';
     (window.tweenNum?tweenNum(document.getElementById('totalNew'),fin,'€'):document.getElementById('totalNew').textContent=fin+'€');
-    document.getElementById('totalEach').textContent=n>1?'('+n+' thumbnails)':'';
+    const parts=[];if(n)parts.push(n+' thumbnail'+(n>1?'s':''));if(starter)parts.push('profile picture','banner');parts.push(...picked.map(x=>x.toLowerCase()));
+    document.getElementById('totalEach').textContent=parts.length>1||n>1?'('+parts.join(' + ')+')':'';
     document.getElementById('hQty').value=n;
-    document.getElementById('hTotal').value=fin+'€'+(firstBox.checked?' (first order -2€, normal '+base+'€)':'');
+    document.getElementById('hTotal').value=fin+'€'+(fin<base?' (first order -2€, normal '+base+'€)':'');
     document.getElementById('hFirst').value=firstBox.checked?'YES (-2€)':'NO';
   }
+  const shortsQty=document.getElementById('shortsQty');
+  shortsQty.addEventListener('input',()=>{shortsQty.closest('label').querySelector('input.art').checked=true;update();});
   form.addEventListener('change',update); qty.addEventListener('input',update);
   // Package chosen on the Prices page (order.html?pkg=...&qty=...)
   const qp=new URLSearchParams(location.search), pkg=qp.get('pkg');
   if(pkg){const r=form.querySelector('input[name="Package"][value="'+CSS.escape(pkg)+'"]');if(r)r.checked=true;}
+  const artKey=qp.get('art');if(artKey){const c=form.querySelector('input.art[data-key="'+CSS.escape(artKey)+'"]');if(c)c.checked=true;}
   if(qp.get('qty')){const q=Math.min(100,Math.max(1,parseInt(qp.get('qty'))||20));qty.value=q;qty.dispatchEvent(new Event('input'));}
   update();
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     update();
+    const pk=form.querySelector('input[name="Package"]:checked');
+    if(pk&&pk.value==='None'&&!form.querySelector('input.art:checked')){show("👉 Pick at least one thing: thumbnails or channel art.",false);return;}
     btn.disabled=true; btn.textContent='Sending...';
     try{
       const res=await fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
